@@ -485,8 +485,17 @@ class Component(CaselessDict):
     # Inline values. A few properties have multiple values inlined in in one
     # property line. These methods are used for splitting and joining these.
 
-    def get_inline(self, name, decode=1):
-        """Returns a list of values (split on comma)."""
+    def get_inline(self, name: str, decode: bool = True) -> list:
+        """Return a list of values, split on commas.
+
+        Parameters:
+            name: Required. Name of the property.
+            decode: ``True`` if each value should be decoded to a native Python
+                type, or ``False`` to return the raw strings. Default is ``True``.
+
+        Returns:
+            The list of values of the property.
+        """
         vals = [v.strip('" ') for v in q_split(self[name])]
         if decode:
             return [self._decode(name, val) for val in vals]
@@ -498,9 +507,9 @@ class Component(CaselessDict):
 
         Parameters:
             name: Required. Name of the property.
-            values: Required. Values of the properties. The properties are
-                encoded, if ``encode`` is truthy. Then they are joined to
-                form the property value.
+            values: Required. Values of the properties. If ``encode`` is ``True``,
+                each value is encoded first. The encoded values are then joined
+                to form the property value.
             encode: ``True`` if each value in values should be encoded to one
                 of icalendar's own property types with a fallback to
                 :attr:`~icalendar.prop.text.vText`, else ``False``.
